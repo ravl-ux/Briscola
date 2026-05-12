@@ -20,6 +20,13 @@ class Card:
 
     def __str__(self):
         return f'{self.name} of {self.suit}'
+    
+    def win(c1,c2):
+        if c1['suit'] == briscola and c2['suit'] != briscola:
+            return c1
+        elif 
+        #b-b,nb-b,b-nb,nb-nb
+        
 
 class Deck:
 
@@ -58,10 +65,7 @@ class Dealer:
             card = deck.deck.pop(0)
             player.hand.append(card)
 
-    def win():
-        #b-b,nb-b,b-nb,nb-nb
-        pass
-
+    
 ##########BRISCOLA'S WORKFLOW#############################################
 deck = Deck()
 print('Deck generated')
@@ -72,18 +76,25 @@ for c in deck.deck:
 dealer = Dealer()
 players = []
 np = 2
+##TODO: choose which player starts to play
+#IT'S NOT ALTERNATE
 for i in range(np):
     players.append(Player(f"Player {i+1}"))
 for p in players:
     while len(p.hand) < 3:
         dealer.give_cards(deck,p)
-for p in players:
-    for c in p.hand:
-        print(f"{p}: {', '.join(str(c) for c in p.hand)}")
+    print(f"{p}: {', '.join(str(c) for c in p.hand)}")
+
 print(len(deck.deck))
 briscola = deck.deck.pop(0)
 print(briscola)
 print(len(deck.deck))
+for p in players:
+    while len(p.hand) != 0:
+        cp = input(f"{p}, What card do you want to play?")
+        print(cp)
+        # dealer.table.append(p.hand.pop(cp))
+        # print(dealer.table)
 
                
 
